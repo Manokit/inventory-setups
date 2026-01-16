@@ -106,17 +106,19 @@ The setup object contains all configuration for an inventory setup.
 
 ### Equipment Slots
 
-The `eq` array has 14 slots in this order:
+The `eq` array has 14 slots in this order (following RuneLite's `EquipmentInventorySlot` enum):
 
 | Index | Slot | Index | Slot |
 |-------|------|-------|------|
-| 0 | Head | 7 | Legs |
-| 1 | Cape | 8 | Gloves |
-| 2 | Amulet | 9 | Boots |
-| 3 | Ammo | 10 | Ring |
-| 4 | Weapon | 11 | (Empty) |
-| 5 | Body | 12 | (Empty) |
-| 6 | Shield | 13 | (Empty) |
+| 0 | HEAD | 7 | LEGS |
+| 1 | CAPE | 8 | HAIR* |
+| 2 | AMULET | 9 | GLOVES |
+| 3 | WEAPON | 10 | BOOTS |
+| 4 | BODY | 11 | JAW* |
+| 5 | SHIELD | 12 | RING |
+| 6 | ARMS* | 13 | AMMO |
+
+**Note:** Slots 6 (ARMS), 8 (HAIR), and 11 (JAW) are typically `null` as they're not used in standard OSRS gameplay.
 
 ---
 
@@ -317,19 +319,20 @@ Let's decode the example you provided:
 - Slot 27: Item 27281 (Rune pouch)
 
 **Equipment** (`eq`):
-- Head (0): 26674 (Faceguard - fuzzy)
-- Cape (1): 6570 (Fire cape - fuzzy)
-- Amulet (2): 1706 (Amulet of glory)
-- Ammo (3): 4151 (Adamant dart - fuzzy)
-- Weapon (4): 9674 (Bandos godsword - fuzzy)
-- Body (5): 12954 (Bandos chestplate)
-- Shield (6): Empty (null)
-- Legs (7): 9676 (Bandos tassets - fuzzy)
-- Gloves (8): Empty (null)
-- Boots (9): 7462 (Dragon boots)
-- Ring (10): 11840 (Ring of wealth)
-- Slots 11-12: Empty (null)
-- Slot 13: 22941 (Ward)
+- HEAD (0): 26674 (Item ID - fuzzy)
+- CAPE (1): 6570 (Item ID - fuzzy)
+- AMULET (2): 1706 (Item ID)
+- WEAPON (3): 4151 (Item ID - fuzzy)
+- BODY (4): 9674 (Item ID - fuzzy)
+- SHIELD (5): 12954 (Item ID)
+- ARMS (6): Empty (null) - unused slot
+- LEGS (7): 9676 (Item ID - fuzzy)
+- HAIR (8): Empty (null) - unused slot
+- GLOVES (9): 7462 (Item ID)
+- BOOTS (10): 11840 (Item ID)
+- JAW (11): Empty (null) - unused slot
+- RING (12): 26770 (Item ID)
+- AMMO (13): 22941 (Item ID)
 
 **Rune Pouch** (`rp`):
 - Slot 0: Item 563 × 10,870 (Law runes)
